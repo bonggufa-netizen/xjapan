@@ -1,0 +1,81 @@
+<style>
+  #musicBtn{
+    position:fixed; left:18px; bottom:18px; z-index:60; cursor:pointer;
+    font:800 16px/1 "Pretendard","Malgun Gothic",sans-serif; padding:14px 20px;
+    background:#000; color:var(--amber); border:3px solid var(--glow2); border-radius:40px;
+    box-shadow:0 0 18px var(--glow2); transition:transform .2s;
+  }
+  #musicBtn:hover{transform:translateY(-3px)}
+  #musicBtn.on{background:var(--glow2); color:#000; animation:pulse .43s infinite alternate}
+  #musicBtn small{display:block; font-size:11px; font-weight:600; margin-top:4px; opacity:.85}
+  @keyframes pulse{to{box-shadow:0 0 34px var(--glow1); transform:scale(1.04)}}
+  body.rocking .puppet{animation-duration:.43s}
+  body.rocking .hero h1 .x{animation-duration:.87s}
+</style>
+<button id="musicBtn" type="button" aria-pressed="false" title="컴퓨터가 직접 연주하는 록 비트예요. 실제 X JAPAN 노래는 아니에요.">🎸 록 음악 켜기<small>컴퓨터가 연주하는 록 비트</small></button>
+<script>
+(()=>{
+  // Web Audio로 직접 만드는 록 비트 (외부 음원 없음, 저작권 걱정 없음)
+  const btn=document.getElementById('musicBtn');
+  const BPM=140, S16=60/BPM/4;
+  const PROG=[40,40,36,38, 40,40,43,38];           // E E C D | E E G D (파워 코드 근음)
+  const mtof=m=>440*Math.pow(2,(m-69)/12);
+  let ctx, master, gtrIn, noiseBuf, timer=null, step=0, next=0;
+
+  function curve(k){const n=2048,c=new Float32Array(n);for(let i=0;i<n;i++){const x=i*2/n-1;c[i]=(1+k)*x/(1+k*Math.abs(x));}return c;}
+  function init(){
+    ctx=new (window.AudioContext||window.webkitAudioContext)();
+    const comp=ctx.createDynamicsCompressor();
+    master=ctx.createGain(); master.gain.value=0.32;
+    master.connect(comp); comp.connect(ctx.destination);
+    noiseBuf=ctx.createBuffer(1,ctx.sampleRate,ctx.sampleRate);
+    const d=noiseBuf.getChannelData(0); for(let i=0;i<d.length;i++) d[i]=Math.random()*2-1;
+    const sh=ctx.createWaveShaper(); sh.curve=curve(60); sh.oversample='4x';
+    const lp=ctx.createBiquadFilter(); lp.type='lowpass'; lp.frequency.value=2800;
+    const gg=ctx.createGain(); gg.gain.value=0.16;
+    sh.connect(lp); lp.connect(gg); gg.connect(master); gtrIn=sh;
+  }
+  function env(g,t,peak,dur){g.gain.setValueAtTime(peak,t); g.gain.exponentialRampToValueAtTime(0.001,t+dur);}
+  function kick(t){const o=ctx.createOscillator(),g=ctx.createGain();
+    o.frequency.setValueAtTime(150,t); o.frequency.exponentialRampToValueAtTime(42,t+0.12);
+    env(g,t,1,0.32); o.connect(g); g.connect(master); o.start(t); o.stop(t+0.35);}
+  function noise(t,dur,type,freq,vol){const s=ctx.createBufferSource(),f=ctx.createBiquadFilter(),g=ctx.createGain();
+    s.buffer=noiseBuf; f.type=type; f.frequency.value=freq; env(g,t,vol,dur);
+    s.connect(f); f.connect(g); g.connect(master); s.start(t); s.stop(t+dur+0.02);}
+  function snare(t){noise(t,0.2,'bandpass',1900,0.7);
+    const o=ctx.createOscillator(),g=ctx.createGain(); o.type='triangle'; o.frequency.value=190;
+    env(g,t,0.35,0.1); o.connect(g); g.connect(master); o.start(t); o.stop(t+0.12);}
+  function hat(t,open){noise(t,open?0.18:0.04,'highpass',7500,open?0.18:0.13);}
+  function chord(t,root,dur,vol){[0,7,12].forEach(iv=>{const o=ctx.createOscillator(),g=ctx.createGain();
+    o.type='sawtooth'; o.frequency.value=mtof(root+12+iv); o.detune.value=(Math.random()-.5)*12;
+    env(g,t,vol,dur); o.connect(g); g.connect(gtrIn); o.start(t); o.stop(t+dur+0.02);});}
+  function bass(t,root,dur){const o=ctx.createOscillator(),f=ctx.createBiquadFilter(),g=ctx.createGain();
+    o.type='sawtooth'; o.frequency.value=mtof(root); f.type='lowpass'; f.frequency.value=700;
+    env(g,t,0.3,dur); o.connect(f); f.connect(g); g.connect(master); o.start(t); o.stop(t+dur+0.02);}
+
+  function play(st,t){
+    const bar=Math.floor(st/16)%PROG.length, s=st%16, root=PROG[bar], fill=(bar%4===3);
+    if([0,3,8,10].includes(s)) kick(t);
+    if(s===4||s===12) snare(t);
+    if(fill&&s>=13) snare(t);
+    if(s%2===0) hat(t, s===14&&!fill);
+    if(s===0) chord(t,root,S16*3.5,0.5);            // 첫 박은 길게 "쾅!"
+    else if(s%2===0) chord(t,root,S16*0.9,0.32);    // 나머지는 짧게 끊는 팜뮤트
+    if(s%2===0) bass(t,root,S16*1.6);
+  }
+  function loop(){while(next<ctx.currentTime+0.12){play(step,next); next+=S16; step++;}}
+
+  btn.addEventListener('click',async()=>{
+    if(!ctx) init();
+    if(timer){                                       // 끄기
+      clearInterval(timer); timer=null; await ctx.suspend();
+      btn.classList.remove('on'); document.body.classList.remove('rocking');
+      btn.setAttribute('aria-pressed','false'); btn.firstChild.textContent='🎸 록 음악 켜기';
+    }else{                                           // 켜기
+      await ctx.resume(); step=0; next=ctx.currentTime+0.06; timer=setInterval(loop,25);
+      btn.classList.add('on'); document.body.classList.add('rocking');
+      btn.setAttribute('aria-pressed','true'); btn.firstChild.textContent='⏸ 록 음악 끄기';
+    }
+  });
+})();
+</script>

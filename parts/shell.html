@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>X JAPAN 어린이 백과사전 ✖️ 멤피스 에디션</title>
+<style>
+  :root{
+    --pink:#ff5fa2; --yellow:#ffd23f; --teal:#2ec4b6; --blue:#3a86ff;
+    --purple:#8e44ff; --orange:#ff8c42; --ink:#111; --paper:#fffaf0;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink); line-height:1.75; font-size:18px;
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    background-color:var(--paper);
+    background-image:
+      radial-gradient(var(--ink) 1.4px, transparent 1.6px),
+      linear-gradient(135deg, transparent 0 48%, rgba(46,196,182,.18) 48% 52%, transparent 52%);
+    background-size:26px 26px, 120px 120px;
+  }
+  a{color:inherit}
+  /* ---------- HEADER ---------- */
+  header.hero{
+    position:relative; overflow:hidden; text-align:center;
+    padding:70px 20px 60px; border-bottom:6px solid var(--ink);
+    background:var(--yellow);
+  }
+  .hero h1{
+    margin:0; font-size:clamp(40px,8vw,84px); line-height:1.05; letter-spacing:-2px;
+    display:inline-block; background:#fff; padding:10px 28px;
+    border:5px solid var(--ink); box-shadow:12px 12px 0 var(--pink); transform:rotate(-2deg);
+  }
+  .hero h1 .x{color:var(--pink); -webkit-text-stroke:2px var(--ink)}
+  .hero p.sub{
+    font-size:clamp(17px,2.4vw,22px); font-weight:700; margin:34px auto 0; max-width:720px;
+    background:var(--teal); color:#fff; display:inline-block; padding:8px 18px;
+    border:4px solid var(--ink); box-shadow:6px 6px 0 var(--ink); transform:rotate(1deg);
+  }
+  .shape{position:absolute; pointer-events:none}
+  .s1{width:110px;height:110px;border-radius:50%;background:var(--pink);border:5px solid var(--ink);top:24px;left:6%}
+  .s2{width:0;height:0;border-left:60px solid transparent;border-right:60px solid transparent;border-bottom:100px solid var(--blue);top:40px;right:8%;transform:rotate(15deg)}
+  .s3{width:160px;height:26px;background:repeating-linear-gradient(90deg,var(--ink) 0 12px,transparent 12px 24px);bottom:26px;left:10%;transform:rotate(-8deg)}
+  .s4{width:90px;height:90px;background:var(--purple);border:5px solid var(--ink);bottom:20px;right:14%;transform:rotate(25deg)}
+  .s5{width:140px;height:60px;border:6px solid var(--orange);border-radius:0 0 80px 80px;border-top:none;top:50%;left:1%}
+  /* ---------- NAV ---------- */
+  nav.menu{
+    position:sticky; top:0; z-index:50; background:var(--ink);
+    display:flex; flex-wrap:wrap; justify-content:center; gap:10px; padding:12px;
+  }
+  nav.menu a{
+    text-decoration:none; font-weight:800; font-size:16px; padding:8px 14px;
+    border:3px solid var(--ink); background:#fff; box-shadow:4px 4px 0 var(--pink);
+    transition:transform .15s, box-shadow .15s;
+  }
+  nav.menu a:nth-child(4n+2){box-shadow:4px 4px 0 var(--yellow)}
+  nav.menu a:nth-child(4n+3){box-shadow:4px 4px 0 var(--teal)}
+  nav.menu a:nth-child(4n+4){box-shadow:4px 4px 0 var(--blue)}
+  nav.menu a:hover, nav.menu a.active{transform:translate(-3px,-3px) rotate(-2deg); background:var(--yellow)}
+  /* ---------- LAYOUT ---------- */
+  main{max-width:1100px; margin:0 auto; padding:30px 18px 80px}
+  .section{margin:70px 0; scroll-margin-top:90px}
+  .sec-title{
+    font-size:clamp(28px,4.5vw,42px); margin:0 0 26px; display:inline-flex; align-items:center; gap:12px;
+    background:#fff; padding:6px 20px; border:5px solid var(--ink); box-shadow:8px 8px 0 var(--teal);
+    transform:rotate(-1deg);
+  }
+  .section:nth-of-type(even) .sec-title{box-shadow:8px 8px 0 var(--pink); transform:rotate(1deg)}
+  .sec-title span{font-size:1.1em}
+  .lead{font-size:20px; font-weight:600}
+  .grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(250px,1fr)); gap:24px}
+  .card{
+    background:#fff; border:4px solid var(--ink); padding:22px; position:relative;
+    box-shadow:8px 8px 0 var(--ink); transition:transform .2s;
+  }
+  .card:hover{transform:translate(-3px,-3px) rotate(-.6deg)}
+  .card.pink{background:#ffd6e8} .card.yellow{background:#fff3b8}
+  .card.teal{background:#c9f5ef} .card.purple{background:#e6d9ff}
+  .card.blue{background:#d6e6ff} .card.orange{background:#ffe0c7}
+  .card h3{margin:0 0 8px; font-size:24px}
+  .card p{margin:8px 0}
+  .emoji{font-size:54px; line-height:1; display:block; margin-bottom:8px}
+  .badge{
+    display:inline-block; font-size:14px; font-weight:800; padding:2px 10px; margin:2px 4px 2px 0;
+    border:3px solid var(--ink); background:var(--yellow); border-radius:999px;
+  }
+  .badge.pink{background:var(--pink); color:#fff} .badge.teal{background:var(--teal); color:#fff}
+  .badge.blue{background:var(--blue); color:#fff} .badge.purple{background:var(--purple); color:#fff}
+  .badge.gray{background:#ddd}
+  .tip{
+    margin:26px 0; padding:18px 22px 18px 76px; position:relative; font-weight:600;
+    background:var(--teal); color:#fff; border:4px solid var(--ink); box-shadow:6px 6px 0 var(--ink);
+  }
+  .tip::before{
+    content:"🧑‍🏫"; position:absolute; left:16px; top:50%; transform:translateY(-50%);
+    font-size:40px;
+  }
+  .tip.warn{background:var(--orange)} .tip.warn::before{content:"💡"}
+  .tip.heart{background:var(--purple)} .tip.heart::before{content:"🕊️"}
+  /* timeline */
+  .timeline{position:relative; margin:20px 0; padding-left:34px; border-left:8px dashed var(--ink)}
+  .t-item{position:relative; margin:0 0 28px; background:#fff; border:4px solid var(--ink); padding:16px 20px; box-shadow:6px 6px 0 var(--blue)}
+  .t-item:nth-child(3n+2){box-shadow:6px 6px 0 var(--pink)}
+  .t-item:nth-child(3n+3){box-shadow:6px 6px 0 var(--yellow)}
+  .t-item::before{
+    content:""; position:absolute; left:-55px; top:18px; width:26px; height:26px; border-radius:50%;
+    background:var(--yellow); border:4px solid var(--ink);
+  }
+  .year{display:inline-block; font-weight:900; font-size:22px; background:var(--ink); color:var(--yellow); padding:0 12px; margin-bottom:6px}
+  /* quiz */
+  .quiz{display:grid; gap:18px}
+  .quiz details{background:#fff; border:4px solid var(--ink); box-shadow:6px 6px 0 var(--purple); padding:14px 20px}
+  .quiz summary{cursor:pointer; font-weight:800; font-size:19px; list-style:none}
+  .quiz summary::before{content:"❓ "}
+  .quiz details[open]{background:#fff3b8}
+  .quiz details[open] summary::before{content:"✅ "}
+  .quiz details p{margin:10px 0 0; padding-top:10px; border-top:3px dashed var(--ink)}
+  /* glossary */
+  dl.glossary{display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px; margin:0}
+  dl.glossary div{background:#fff; border:4px solid var(--ink); padding:14px 18px; box-shadow:6px 6px 0 var(--orange)}
+  dl.glossary dt{font-weight:900; font-size:20px}
+  dl.glossary dd{margin:4px 0 0}
+  table.simple{width:100%; border-collapse:collapse; background:#fff; border:4px solid var(--ink); box-shadow:8px 8px 0 var(--ink)}
+  table.simple th, table.simple td{border:3px solid var(--ink); padding:10px 12px; text-align:left; vertical-align:top}
+  table.simple th{background:var(--pink); color:#fff}
+  /* footer */
+  footer{background:var(--ink); color:#fff; text-align:center; padding:30px 20px; border-top:6px solid var(--pink)}
+  footer b{color:var(--yellow)}
+  #topBtn{
+    position:fixed; right:18px; bottom:18px; z-index:60; width:58px; height:58px; font-size:26px; cursor:pointer;
+    background:var(--pink); border:4px solid var(--ink); box-shadow:4px 4px 0 var(--ink); border-radius:50%;
+  }
+  @media (max-width:600px){ body{font-size:17px} .shape{display:none} nav.menu a{font-size:14px; padding:6px 10px} }
+</style>
+</head>
+<body>
+<header class="hero" id="top">
+  <div class="shape s1"></div><div class="shape s2"></div><div class="shape s3"></div>
+  <div class="shape s4"></div><div class="shape s5"></div>
+  <h1><span class="x">X</span> JAPAN 백과사전</h1><br>
+  <p class="sub">🎸 초등학생도 쏙쏙 이해하는 전설의 록밴드 이야기 🥁</p>
+</header>
+
+<nav class="menu" aria-label="백과사전 메뉴">
+  <a href="#intro">🏠 X JAPAN이 뭐야?</a>
+  <a href="#members">👥 멤버 소개</a>
+  <a href="#history">📜 밴드 역사</a>
+  <a href="#songs">🎵 대표곡</a>
+  <a href="#visual">💄 비주얼 계 &amp; 팬 문화</a>
+  <a href="#fun">🤩 재미있는 사실</a>
+  <a href="#quiz">❓ 퀴즈</a>
+  <a href="#glossary">📖 용어 사전</a>
+</nav>
+
+<main>
+<!--PART:a-->
+<!--PART:b-->
+<!--PART:c-->
+</main>
+
+<footer>
+  <p>✖️ <b>X JAPAN 어린이 백과사전</b> ✖️</p>
+  <p>이 페이지는 공부와 재미를 위해 만든 팬 백과사전이에요. 더 궁금한 건 어른과 함께 공식 자료를 찾아보세요!</p>
+</footer>
+<button id="topBtn" title="맨 위로" onclick="window.scrollTo({top:0,behavior:'smooth'})">⬆️</button>
+<script>
+  const links=[...document.querySelectorAll('nav.menu a')];
+  const secs=links.map(a=>document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  window.addEventListener('scroll',()=>{
+    let cur=null; secs.forEach(s=>{ if(s.getBoundingClientRect().top<140) cur=s.id; });
+    links.forEach(a=>a.classList.toggle('active', a.getAttribute('href')==='#'+cur));
+  });
+</script>
+</body>
+</html>
